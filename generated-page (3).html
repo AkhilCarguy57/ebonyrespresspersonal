@@ -1,0 +1,480 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebony Respress, PhD, MSPH | Systems Strategist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <style>
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        
+        body {
+            cursor: none;
+            overflow-x: hidden;
+            background-color: #F4F4F2;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #302D2C;
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+        }
+        
+        .cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(48, 45, 44, 0.3);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+        }
+
+        body.hovering .cursor-dot {
+            width: 0px;
+            height: 0px;
+        }
+        body.hovering .cursor-follower {
+            width: 80px;
+            height: 80px;
+            background-color: #95655E;
+            border-color: #95655E;
+            opacity: 0.2;
+            mix-blend-mode: multiply;
+        }
+
+        /* Fluid Typography & Layout */
+        .fluid-text {
+            font-size: clamp(2.5rem, 5vw + 1rem, 6rem);
+            line-height: 0.95;
+        }
+        
+        /* Animation Utilities */
+        .parallax-wrapper {
+            will-change: transform;
+        }
+        
+        .reveal-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            transform: translateY(100%);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal-text.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card-stack-item {
+            position: sticky;
+            top: 10vh;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s;
+        }
+
+        /* Noise Texture Overlay */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style></head>
+<body class="antialiased selection:bg-[#95655E] selection:text-white text-[#302D2C] font-['Inter']">
+
+    <div class="noise"></div>
+    <div class="cursor-dot hidden md:block" style="left: 424px; top: 3px;"></div>
+    <div class="cursor-follower hidden md:block" style="left: 0px; top: 0px;"></div>
+
+    <!-- Floating Nav -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex justify-center pointer-events-none">
+        <div class="bg-[#F4F4F2]/80 backdrop-blur-xl border border-[#302D2C]/5 rounded-full px-2 py-2 pointer-events-auto flex items-center gap-2 shadow-sm transition-transform duration-300 hover:scale-105">
+            <a href="#home" class="px-5 py-3 rounded-full hover:bg-white hover:shadow-md transition-all text-xs font-semibold uppercase tracking-widest text-[#302D2C]">Home</a>
+            <a href="#work" class="px-5 py-3 rounded-full hover:bg-white hover:shadow-md transition-all text-xs font-semibold uppercase tracking-widest text-[#302D2C]">Work</a>
+            <a href="#about" class="hover:bg-white hover:shadow-md transition-all uppercase text-xs font-semibold text-[#302D2C] tracking-widest rounded-full pt-3 pr-5 pb-3 pl-5">About</a>
+            <a href="#contact" class="px-5 py-3 rounded-full bg-[#302D2C] text-[#F4F4F2] hover:bg-[#95655E] transition-colors text-xs font-semibold uppercase tracking-widest">Connect</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col md:px-12 overflow-hidden pr-6 pb-24 pl-6 relative justify-end" id="home">
+        
+        <!-- Animated Background Blobs -->
+        <div class="absolute top-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-[#95655E]/10 rounded-full blur-[120px] parallax-bg" data-speed="0.2" style="transform: translateY(635.52px);"></div>
+        <div class="absolute bottom-[10%] left-[-10%] w-[40vw] h-[40vw] bg-[#302D2C]/5 rounded-full blur-[100px] parallax-bg" data-speed="-0.1" style="transform: translateY(-317.76px);"></div>
+
+        <div class="max-w-[90rem] mx-auto w-full relative z-10">
+            <div class="overflow-hidden mb-6">
+                <h2 class="text-sm font-semibold uppercase tracking-widest text-[#95655E] mb-2 reveal-text delay-100 active">Ebony Respress, PhD, MSPH</h2>
+            </div>
+            
+            <div class="space-y-2">
+                <div class="overflow-hidden">
+                    <h1 class="fluid-text font-medium tracking-tighter text-[#302D2C] reveal-text delay-200 active">
+                        Innovative systems.
+                    </h1>
+                </div>
+                <div class="overflow-hidden">
+                    <h1 class="fluid-text font-medium tracking-tighter text-[#302D2C] reveal-text delay-300 active">
+                        Social impact.
+                    </h1>
+                </div>
+                <div class="overflow-hidden">
+                    <h1 class="fluid-text font-medium tracking-tighter text-[#302D2C] opacity-40 reveal-text delay-400 active">
+                        Real consequences.
+                    </h1>
+                </div>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-end reveal-text delay-500 active">
+                <div class="md:col-span-5">
+                    <p class="md:text-xl leading-relaxed text-lg font-light text-[#302D2C]">
+                        Strategist and social epidemiologist leading the design of data, policy, and technology systems.
+                    </p>
+                </div>
+                <div class="md:col-span-7 flex justify-end">
+                    <div class="w-12 h-12 rounded-full border border-[#302D2C]/20 flex items-center justify-center animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" data-icon="lucide:arrow-down" data-width="20" class="iconify iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7l-7 7l-7-7"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Moving Marquee -->
+    <div class="w-full py-12 bg-[#302D2C] overflow-hidden -rotate-1 origin-left scale-105">
+        <div class="whitespace-nowrap flex gap-12 animate-scroll">
+            <span class="text-4xl font-medium text-[#F4F4F2] tracking-tighter opacity-80">INNOVATION BUILT TO HOLD</span>
+            <span class="text-[#95655E] text-4xl font-medium tracking-tighter">•</span>
+            <span class="text-[#F4F4F2] text-4xl font-medium tracking-tighter opacity-80">PUBLIC INFRASTRUCTURE</span>
+            <span class="text-[#95655E] text-4xl font-medium tracking-tighter">•</span>
+            <span class="text-[#F4F4F2] text-4xl font-medium tracking-tighter opacity-80">RESPONSIBLE AI</span>
+            <span class="text-[#95655E] text-4xl font-medium tracking-tighter">•</span>
+            <span class="text-[#F4F4F2] text-4xl font-medium tracking-tighter opacity-80">DATA STRATEGY</span>
+            <span class="text-[#95655E] text-4xl font-medium tracking-tighter">•</span>
+            <span class="text-[#F4F4F2] text-4xl font-medium tracking-tighter opacity-80">INNOVATION BUILT TO HOLD</span>
+            <span class="text-[#95655E] text-4xl font-medium tracking-tighter">•</span>
+        </div>
+    </div>
+
+    <!-- The Mandate Section (Sticky Scroll) -->
+    <section id="about" class="py-40 px-6 md:px-12">
+        <div class="max-w-[90rem] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div class="md:col-span-4 relative">
+                    <div class="sticky top-32">
+                        <span class="block w-12 h-[2px] bg-[#95655E] mb-6"></span>
+                        <h2 class="text-3xl font-medium tracking-tight leading-tight mb-8">
+                            Innovation where the stakes are high.
+                        </h2>
+                        <p class="text-sm font-medium uppercase tracking-widest opacity-50">The Mandate</p>
+                    </div>
+                </div>
+                <div class="md:col-span-8 space-y-24">
+                    <div class="group parallax-item" data-speed="0.05" style="transform: translateY(158.88px);">
+                        <p class="text-3xl md:text-5xl font-light leading-tight text-[#302D2C] opacity-20 transition-opacity duration-500 group-hover:opacity-100">
+                            My career focuses on national health platforms, public data products, and enterprise technology systems that shape real‑world decisions.
+                        </p>
+                    </div>
+                    <div class="group parallax-item" data-speed="0.08" style="transform: translateY(254.208px);">
+                        <p class="text-3xl md:text-5xl font-light leading-tight text-[#302D2C] opacity-20 transition-opacity duration-500 group-hover:opacity-100">
+                            I take complex mandates and turn them into structures people can rely on.
+                        </p>
+                    </div>
+                    <div class="group parallax-item" data-speed="0.1" style="transform: translateY(317.76px);">
+                        <p class="text-3xl md:text-5xl font-medium leading-tight text-[#95655E]">
+                            This is innovation built to hold.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section (Sticky Cards Stacking) -->
+    <section id="work" class="px-4 md:px-8 pb-32">
+        <div class="max-w-[80rem] mx-auto">
+            <div class="mb-24 px-4">
+                <h2 class="text-6xl md:text-9xl font-medium tracking-tighter text-[#302D2C]/10 fixed-bg-text">SELECTED WORK</h2>
+            </div>
+
+            <!-- Card 1 -->
+            <div class="card-stack-item bg-white rounded-[2.5rem] p-8 md:p-16 mb-8 shadow-2xl shadow-[#302D2C]/5 border border-[#302D2C]/5 transform hover:scale-[1.01] transition-transform" style="transform: scale(0.954754) translateY(-18.0983px); filter: brightness(0.819017);">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div class="order-2 lg:order-1 space-y-8">
+                        <div class="">
+                            <span class="inline-block px-4 py-2 rounded-full bg-[#F4F4F2] text-xs font-semibold uppercase tracking-wider text-[#95655E] mb-6">Product Strategy</span>
+                            <h3 class="text-4xl md:text-5xl font-medium tracking-tighter text-[#302D2C] mb-4">Health Equity Tracker</h3>
+                            <p class="text-lg font-light text-[#302D2C]/70 leading-relaxed">
+                                Owned the product strategy for Satcher Health Leadership Institute. Deciding what data mattered and how users moved through it without interpretation layers.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 pt-8 border-t border-[#F4F4F2]">
+                            <div>
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Role</div>
+                                <div class="font-medium">Product Owner</div>
+                            </div>
+                            <div>
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Impact</div>
+                                <div class="font-medium">Public Infrastructure</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 bg-[#F4F4F2] rounded-[1.5rem] h-64 lg:h-auto flex items-center justify-center relative overflow-hidden group">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:activity" class="iconify text-[#302D2C]/10 w-32 h-32 group-hover:scale-110 transition-transform duration-700 iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#95655E]/10 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-stack-item bg-[#302D2C] text-[#F4F4F2] rounded-[2.5rem] p-8 md:p-16 mb-8 shadow-2xl shadow-[#302D2C]/10 transform hover:scale-[1.01] transition-transform" style="transform: scale(0.968718) translateY(-12.5127px); filter: brightness(0.874873);">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div class="order-2 lg:order-1 space-y-8">
+                        <div class="">
+                            <span class="inline-block px-4 py-2 rounded-full bg-[#F4F4F2]/10 text-xs font-semibold uppercase tracking-wider text-[#95655E] mb-6">Data Ops</span>
+                            <h3 class="text-4xl md:text-5xl font-medium tracking-tighter text-[#F4F4F2] mb-4">National COVID-19 Data</h3>
+                            <p class="text-lg font-light text-[#F4F4F2]/70 leading-relaxed">
+                                Led data operations for the CDC national dashboard, automating intake across 500+ APIs and enforcing standards during a rapidly evolving emergency.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 pt-8 border-t border-[#F4F4F2]/10">
+                            <div>
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Role</div>
+                                <div class="font-medium">Senior Data Strategy Mgr</div>
+                            </div>
+                            <div class="">
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Result</div>
+                                <div class="font-medium">Resilient Surveillance</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 bg-[#F4F4F2]/5 rounded-[1.5rem] h-64 lg:h-auto flex items-center justify-center relative overflow-hidden group">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:database" class="iconify text-[#F4F4F2]/10 w-32 h-32 group-hover:scale-110 transition-transform duration-700 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></g></svg>
+                        <div class="absolute inset-0 bg-gradient-to-bl from-[#95655E]/20 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-stack-item bg-white rounded-[2.5rem] p-8 md:p-16 mb-8 shadow-2xl shadow-[#302D2C]/5 border border-[#302D2C]/5 transform hover:scale-[1.01] transition-transform" style="transform: scale(1) translateY(0px); filter: brightness(1);">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div class="order-2 lg:order-1 space-y-8">
+                        <div class="">
+                            <span class="inline-block px-4 py-2 rounded-full bg-[#F4F4F2] text-xs font-semibold uppercase tracking-wider text-[#95655E] mb-6">Governance</span>
+                            <h3 class="text-4xl md:text-5xl font-medium tracking-tighter text-[#302D2C] mb-4">Responsible AI</h3>
+                            <p class="text-lg font-light text-[#302D2C]/70 leading-relaxed">
+                                Operational rollout of responsible AI frameworks across 12 major Google products, embedding accountability directly into development lifecycles.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6 pt-8 border-t border-[#F4F4F2]">
+                            <div>
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Role</div>
+                                <div class="font-medium">Senior Program Manager</div>
+                            </div>
+                            <div class="">
+                                <div class="text-xs uppercase tracking-widest opacity-50 mb-1">Impact</div>
+                                <div class="font-medium">Embedded Accountability</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 bg-[#F4F4F2] rounded-[1.5rem] h-64 lg:h-auto flex items-center justify-center relative overflow-hidden group">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="1em" height="1em" viewBox="0 0 24 24" data-icon="lucide:shield-check" class="iconify text-[#302D2C]/10 w-32 h-32 group-hover:scale-110 transition-transform duration-700 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12l2 2l4-4"></path></g></svg>
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#95655E]/10 to-transparent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps (Split Layout) -->
+    <section class="py-32 bg-[#302D2C] text-[#F4F4F2] rounded-t-[3rem] relative z-20">
+        <div class="max-w-[90rem] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                <div class="sticky top-32 h-fit">
+                    <h2 class="text-5xl md:text-7xl font-medium tracking-tighter mb-8 leading-[0.9]">
+                        Next Stepsto Thrive.
+                    </h2>
+                    <p class="text-xl font-light text-[#F4F4F2]/70 max-w-md mb-12">
+                        Social impact and responsibility also show up in how families and organizations navigate complex systems.
+                    </p>
+                    <a href="https://www.NextStepsToThrive.com" target="_blank" class="magnetic inline-flex items-center gap-3 px-8 py-4 rounded-full border border-[#F4F4F2]/20 hover:bg-[#F4F4F2] hover:text-[#302D2C] transition-all group">
+                        <span>Visit Website</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="18" height="18" viewBox="0 0 24 24" data-icon="lucide:arrow-right" data-width="18" class="iconify group-hover:translate-x-1 transition-transform iconify--lucide"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-7-7l7 7l-7 7"></path></svg>
+                    </a>
+                </div>
+                
+                <div class="space-y-12">
+                    <div class="bg-[#F4F4F2]/5 backdrop-blur-sm p-10 rounded-[2rem] border border-[#F4F4F2]/10 hover:border-[#95655E]/50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:users" data-width="32" class="iconify text-[#95655E] mb-6 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></g></svg>
+                        <h3 class="text-2xl font-medium mb-4">Individuals &amp; Families</h3>
+                        <p class="font-light text-[#F4F4F2]/60 mb-6">Moving from confusion to clarity. Identifying credible professionals, planning accommodations, and translating expert recommendations into daily practice.</p>
+                    </div>
+                    
+                    <div class="bg-[#F4F4F2]/5 backdrop-blur-sm p-10 rounded-[2rem] border border-[#F4F4F2]/10 hover:border-[#95655E]/50 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img" width="32" height="32" viewBox="0 0 24 24" data-icon="lucide:building-2" data-width="32" class="iconify text-[#95655E] mb-6 iconify--lucide"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 12h4m-4-4h4m0 13v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></g></svg>
+                        <h3 class="text-2xl font-medium mb-4">Organizations</h3>
+                        <p class="font-light text-[#F4F4F2]/60 mb-6">Not culture work, but system design. Improving professional literacy around neurodivergence and designing functional entry points into services.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#302D2C] text-[#F4F4F2] px-6 md:px-12 pb-12 pt-12 relative z-20">
+        <div class="border-t border-[#F4F4F2]/10 w-full mb-24"></div>
+        <div class="max-w-[90rem] mr-auto ml-auto">
+            <h2 class="fluid-text leading-none md:text-left font-medium tracking-tighter text-center mb-12">
+                Let's build<br><span class="text-[#95655E]">something that holds.</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-[#F4F4F2]/10 pt-12">
+                <div class="">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-[#95655E] mb-6">Contact</h3>
+                    <div class="flex flex-col gap-2">
+                        <a href="mailto:info@thecompassconsult.com" class="text-lg hover:text-[#95655E] transition-colors">info@thecompassconsult.com</a>
+                        <a href="https://www.thecompassconsult.com" class="text-lg hover:text-[#95655E] transition-colors">thecompassconsult.com</a>
+                    </div>
+                </div>
+                
+                <div class="">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-[#95655E] mb-6">Experience</h3>
+                    <ul class="space-y-2 text-sm text-[#F4F4F2]/60">
+                        <li class="">Google — Senior Program Manager</li>
+                        <li>CDC — Senior Data Strategy Manager</li>
+                        <li>Satcher Institute — Director of Strategy</li>
+                    </ul>
+                </div>
+
+                <div class="md:text-right flex flex-col justify-between">
+                    <p class="text-xs text-[#F4F4F2]/30">© 2024 Ebony Respress.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll {
+            animation: scroll 20s linear infinite;
+        }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // CURSOR LOGIC
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorFollower = document.querySelector('.cursor-follower');
+            let mouseX = 0, mouseY = 0;
+            let posX = 0, posY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            });
+
+            function animateCursor() {
+                posX += (mouseX - posX) / 8;
+                posY += (mouseY - posY) / 8;
+                cursorFollower.style.left = posX + 'px';
+                cursorFollower.style.top = posY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Hover States
+            const interactables = document.querySelectorAll('a, button, .card-stack-item');
+            interactables.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+
+            // PARALLAX & REVEAL LOGIC
+            const parallaxItems = document.querySelectorAll('.parallax-bg, .parallax-item');
+            const revealItems = document.querySelectorAll('.reveal-text');
+            const cards = document.querySelectorAll('.card-stack-item');
+
+            function handleScroll() {
+                const scrolled = window.scrollY;
+                const windowHeight = window.innerHeight;
+
+                // Simple Parallax
+                parallaxItems.forEach(item => {
+                    const speed = item.getAttribute('data-speed') || 0.1;
+                    const yPos = scrolled * speed;
+                    item.style.transform = `translateY(${yPos}px)`;
+                });
+
+                // Text Reveal
+                revealItems.forEach(item => {
+                    const rect = item.getBoundingClientRect();
+                    if(rect.top < windowHeight * 0.9) {
+                        item.classList.add('active');
+                    }
+                });
+
+                // Card Stacking Scale Effect
+                cards.forEach((card, index) => {
+                    const rect = card.getBoundingClientRect();
+                    // Calculate distance from top of stacking area (approx 10vh = 80px)
+                    const topOffset = 80; 
+                    
+                    if (rect.top <= topOffset + 10) {
+                        // Card is sticky at top
+                        let nextCard = cards[index + 1];
+                        if (nextCard) {
+                            let nextRect = nextCard.getBoundingClientRect();
+                            // Calculate overlap percentage
+                            let progress = 1 - (nextRect.top / windowHeight);
+                            if (progress > 0) {
+                                let scale = 1 - (progress * 0.05); // Scale down slightly
+                                let opacity = 1 - (progress * 0.2); // Fade slightly
+                                card.style.transform = `scale(${scale}) translateY(${progress * -20}px)`;
+                                card.style.filter = `brightness(${opacity})`;
+                            }
+                        }
+                    } else {
+                        // Reset
+                        card.style.transform = 'scale(1) translateY(0)';
+                        card.style.filter = 'brightness(1)';
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll(); // Init
+        });
+    </script>
+
+</body></html>
